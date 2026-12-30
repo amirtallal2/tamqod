@@ -12,7 +12,7 @@ $socials = [
 $phone    = setting('phone', '01505768013');
 $phoneIntl= safe_tel(setting('phone_intl', '+201505768013')) ?: safe_tel($phone);
 $email    = setting('email', 'support@bluedeskgroup.net');
-$siteName = setting('site_name', 'BlueDesk');
+$siteName = setting('site_name', 'Tamqod');
 $whatsappNumber = preg_replace('/\D+/', '', $phoneIntl) ?: '';
 if (str_starts_with($whatsappNumber, '0')) {
     $whatsappNumber = '2' . $whatsappNumber;
@@ -30,7 +30,10 @@ $analyticsScriptVersion = (string) (filemtime(APP_ROOT . '/js/google-analytics.j
     <div class="container">
       <div class="footer-grid">
         <div class="footer-about">
-          <img src="<?= e(asset(setting('logo_white', 'assets/logo-white.svg'))) ?>" alt="<?= e($siteName) ?>" width="150" height="40" loading="lazy">
+          <div class="footer-brand">
+            <img src="<?= e(asset(setting('logo_white', 'assets/tamqod-logo.png'))) ?>" alt="" width="52" height="48" loading="lazy">
+            <span data-i18n="brand">تامكود</span>
+          </div>
           <p data-ar="<?= e(setting('footer_desc_ar')) ?>" data-en="<?= e(setting('footer_desc_en')) ?>"><?= e(setting('footer_desc_ar')) ?></p>
           <div class="socials" aria-label="حسابات التواصل الاجتماعي">
             <?php foreach ($socials as $social): ?>
@@ -83,7 +86,7 @@ $analyticsScriptVersion = (string) (filemtime(APP_ROOT . '/js/google-analytics.j
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; <span id="year" data-local-current-year><?= date('Y') ?></span> <?= e($siteName) ?>. <span data-i18n="footer.rights">جميع الحقوق محفوظة</span>. <span data-i18n="footer.made">صُنع بحب في مصر</span> <i class="fa-solid fa-heart" style="color:var(--red)" aria-hidden="true"></i></p>
+        <p>&copy; <span id="year" data-local-current-year><?= date('Y') ?></span> <span data-i18n="brand">تامكود</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة</span>. <span data-i18n="footer.made">صُنع بحب في مصر</span> <i class="fa-solid fa-heart" style="color:var(--red)" aria-hidden="true"></i></p>
         <?php if ($analyticsEnabled): ?>
         <button class="analytics-privacy-trigger" type="button" data-analytics-open data-ar="إعدادات الخصوصية" data-en="Privacy settings">إعدادات الخصوصية</button>
         <?php endif; ?>

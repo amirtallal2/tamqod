@@ -8,7 +8,7 @@ $post=$slug!==''?db_fetch("SELECT p.*,c.slug AS category_slug,c.title_ar AS cate
 if (!$post) {
     http_response_code(404);
     $pageSlug='blog';
-    $metaOverride=['title_ar'=>'المقال غير موجود | BlueDesk','title_en'=>'Article Not Found | BlueDesk','desc_ar'=>'المقال المطلوب غير موجود أو لم يعد متاحًا.','desc_en'=>'The requested article was not found or is no longer available.','canonical'=>url('blog'),'robots'=>'noindex, follow'];
+    $metaOverride=['title_ar'=>'المقال غير موجود | Tamqod','title_en'=>'Article Not Found | Tamqod','desc_ar'=>'المقال المطلوب غير موجود أو لم يعد متاحًا.','desc_en'=>'The requested article was not found or is no longer available.','canonical'=>url('blog'),'robots'=>'noindex, follow'];
     require __DIR__ . '/includes/site-header.php';
     ?><main id="main"><section class="page-header"><div class="container"><h1>المقال غير موجود</h1><p>قد يكون المقال حُذف أو لم يعد متاحًا.</p><a class="btn btn-primary" href="<?= e(url('blog')) ?>">العودة إلى المدونة</a></div></section></main><?php
     require __DIR__ . '/includes/site-footer.php'; exit;
@@ -27,7 +27,7 @@ $alternateAr=blog_url($postPath,'ar');
 $alternateEn=blog_url($postPath,'en');
 $contentAr=sanitize_rich_html((string)$post['content_ar']);
 $contentEn=sanitize_rich_html((string)$post['content_en']);
-$cover=$post['cover_image'] ? asset($post['cover_image']) : asset(setting('hero_image','assets/logo.svg'));
+$cover=$post['cover_image'] ? asset($post['cover_image']) : asset(setting('hero_image','assets/tamqod-logo.png'));
 $publishedIso=utc_datetime_iso((string)$post['published_at'],'Africa/Cairo');
 $modifiedIso=utc_datetime_iso((string)($post['updated_at'] ?: $post['published_at']),'Africa/Cairo');
 $wordCount=max(1,count(preg_split('/\s+/u',trim(strip_tags($activeLang==='en'?$contentEn:$contentAr)), -1, PREG_SPLIT_NO_EMPTY) ?: []));
@@ -36,7 +36,7 @@ $tags=db_fetch_all('SELECT t.name_ar,t.name_en FROM blog_tags t JOIN blog_post_t
 $related=$post['category_id']?db_fetch_all("SELECT slug,title_ar,title_en,excerpt_ar,excerpt_en,content_ar,content_en,cover_image,image_alt_ar,image_alt_en FROM blog_posts WHERE category_id=? AND id<>? AND status='published' AND published_at<=? ORDER BY published_at DESC LIMIT 3",[(int)$post['category_id'],(int)$post['id'],$now]):[];
 $metaOverride=['title_ar'=>$titleAr,'title_en'=>$titleEn,'desc_ar'=>mb_substr($descAr,0,320),'desc_en'=>mb_substr($descEn,0,320),'canonical'=>$canonical,'image'=>$cover,'image_alt'=>$activeLang==='en'?($post['image_alt_en'] ?: $post['title_en']):($post['image_alt_ar'] ?: $post['title_ar']),'og_type'=>'article','published_at'=>$publishedIso,'modified_at'=>$modifiedIso,'author'=>$post['author_name'],'language'=>$activeLang,'blog_language_route'=>true,'alternate_ar'=>$post['canonical']?null:$alternateAr,'alternate_en'=>$post['canonical']?null:$alternateEn];
 $pageSlug='blog';
-$articleSchema=['@context'=>'https://schema.org','@type'=>!empty($post['is_news'])?'NewsArticle':'BlogPosting','mainEntityOfPage'=>['@type'=>'WebPage','@id'=>$canonical],'headline'=>$activeLang==='en'?$post['title_en']:$post['title_ar'],'description'=>$activeLang==='en'?$descEn:$descAr,'image'=>[$cover],'datePublished'=>$publishedIso,'dateModified'=>$modifiedIso,'wordCount'=>$wordCount,'timeRequired'=>'PT'.$readingMinutes.'M','author'=>['@type'=>'Person','name'=>$post['author_name']],'publisher'=>['@type'=>'Organization','name'=>setting('site_name','BlueDesk'),'logo'=>['@type'=>'ImageObject','url'=>asset(setting('logo','assets/logo.svg'))]],'isPartOf'=>['@type'=>'Blog','name'=>setting('site_name','BlueDesk').' Blog','url'=>blog_url('blog',$activeLang)],'inLanguage'=>$activeLang,'url'=>$canonical];
+$articleSchema=['@context'=>'https://schema.org','@type'=>!empty($post['is_news'])?'NewsArticle':'BlogPosting','mainEntityOfPage'=>['@type'=>'WebPage','@id'=>$canonical],'headline'=>$activeLang==='en'?$post['title_en']:$post['title_ar'],'description'=>$activeLang==='en'?$descEn:$descAr,'image'=>[$cover],'datePublished'=>$publishedIso,'dateModified'=>$modifiedIso,'wordCount'=>$wordCount,'timeRequired'=>'PT'.$readingMinutes.'M','author'=>['@type'=>'Person','name'=>$post['author_name']],'publisher'=>['@type'=>'Organization','name'=>setting('site_name','Tamqod'),'logo'=>['@type'=>'ImageObject','url'=>asset(setting('logo','assets/tamqod-logo.png'))]],'isPartOf'=>['@type'=>'Blog','name'=>setting('site_name','Tamqod').' Blog','url'=>blog_url('blog',$activeLang)],'inLanguage'=>$activeLang,'url'=>$canonical];
 if ($tags) $articleSchema['keywords']=implode(', ',array_map(static fn(array $tag): string => $activeLang==='en'?$tag['name_en']:$tag['name_ar'],$tags));
 if ($post['category_ar']) $articleSchema['articleSection']=$activeLang==='en'?$post['category_en']:$post['category_ar'];
 $breadcrumbItems=[['@type'=>'ListItem','position'=>1,'name'=>$activeLang==='en'?'Home':'الرئيسية','item'=>url('index.php')],['@type'=>'ListItem','position'=>2,'name'=>$activeLang==='en'?'Blog':'المدونة','item'=>blog_url('blog',$activeLang)]];
@@ -59,7 +59,7 @@ require __DIR__ . '/includes/site-header.php';
       </nav>
 
       <header class="article-heading">
-        <span class="blog-eyebrow"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> BlueDesk Insights</span>
+        <span class="blog-eyebrow"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Tamqod Insights</span>
         <?php if ($post['category_ar']): ?>
         <a class="blog-category article-category" href="<?= e(blog_url('blog/category/' . rawurlencode($post['category_slug']), $activeLang)) ?>" data-ar="<?= e($post['category_ar']) ?>" data-en="<?= e($post['category_en']) ?>"><?= e($activeLang === 'en' ? $post['category_en'] : $post['category_ar']) ?></a>
         <?php endif; ?>
@@ -104,7 +104,7 @@ require __DIR__ . '/includes/site-header.php';
       <aside class="article-aside">
         <div class="article-aside-card">
           <span class="aside-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
-          <span class="blog-eyebrow">BlueDesk Blog</span>
+          <span class="blog-eyebrow">Tamqod Blog</span>
           <h2 data-i18n="blog.trusted"><?= $activeLang === 'en' ? 'Trusted technology insights' : 'محتوى تقني موثوق' ?></h2>
           <p data-i18n="blog.aside"><?= $activeLang === 'en' ? 'Practical ideas to help you grow your business and digital products.' : 'أفكار عملية تساعدك على تطوير أعمالك ومنتجاتك الرقمية.' ?></p>
           <a class="btn btn-primary" href="<?= e(url('contact.php')) ?>" data-i18n="blog.contact"><?= $activeLang === 'en' ? 'Talk to our team' : 'تواصل مع فريقنا' ?></a>

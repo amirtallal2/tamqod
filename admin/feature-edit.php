@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="page-head">
-  <div><h1><?php echo e($title); ?></h1><p class="sub">بطاقة ضمن قسم <?php echo $section === 'value' ? 'قيم الشركة' : 'لماذا بلوديسك'; ?>.</p></div>
+  <div><h1><?php echo e($title); ?></h1><p class="sub">بطاقة ضمن قسم <?php echo $section === 'value' ? 'قيم الشركة' : 'لماذا تامكود'; ?>.</p></div>
   <div class="actions"><a class="btn btn-outline" href="features.php?section=<?php echo e($section); ?>"><i class="fa-solid fa-arrow-right"></i> رجوع للقائمة</a></div>
 </div>
 
@@ -66,7 +66,7 @@ require __DIR__ . '/includes/header.php';
         <div class="form-group">
           <label for="section">القسم</label>
           <select class="form-control" id="section" name="section">
-            <option value="why" <?php echo $section === 'why' ? 'selected' : ''; ?>>لماذا بلوديسك (Why)</option>
+            <option value="why" <?php echo $section === 'why' ? 'selected' : ''; ?>>لماذا تامكود (Why)</option>
             <option value="value" <?php echo $section === 'value' ? 'selected' : ''; ?>>قيم الشركة (Values)</option>
           </select>
         </div>

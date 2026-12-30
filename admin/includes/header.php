@@ -79,8 +79,8 @@ $initial = mb_substr($adminUser['name'] ?? 'م', 0, 1);
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title><?php echo e($adminTitle); ?> — <?php echo e(setting('site_name', 'BlueDesk')); ?> Admin</title>
-<link rel="icon" href="<?php echo e(asset(setting('favicon', 'assets/favicon.svg'))); ?>">
+<title><?php echo e($adminTitle); ?> — <?php echo e(setting('site_name', 'Tamqod')); ?> Admin</title>
+<link rel="icon" href="<?php echo e(asset(setting('favicon', 'assets/tamqod-favicon.png'))); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -95,9 +95,9 @@ $initial = mb_substr($adminUser['name'] ?? 'م', 0, 1);
 
   <aside class="sidebar" id="adminSidebar">
     <div class="sidebar-brand">
-      <img src="<?php echo e(asset(setting('logo_white', 'assets/logo-white.svg'))); ?>" alt="<?php echo e(setting('site_name', 'BlueDesk')); ?>">
+      <img src="<?php echo e(asset(setting('logo_white', 'assets/tamqod-logo.png'))); ?>" alt="" aria-hidden="true">
       <div>
-        <small>لوحة التحكم</small>
+        <small>تامكود · لوحة التحكم</small>
       </div>
     </div>
 
@@ -131,7 +131,7 @@ $initial = mb_substr($adminUser['name'] ?? 'م', 0, 1);
       <span class="dots" aria-hidden="true">
         <span style="background:#e53935"></span><span style="background:#fbbc04"></span><span style="background:#34a853"></span><span style="background:#4285f4"></span>
       </span>
-      <?php echo e(setting('site_name', 'BlueDesk')); ?> &copy; <span data-local-current-year><?php echo date('Y'); ?></span>
+      <?php echo e(setting('site_name', 'Tamqod')); ?> &copy; <span data-local-current-year><?php echo date('Y'); ?></span>
     </div>
   </aside>
 

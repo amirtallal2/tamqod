@@ -1,6 +1,6 @@
 <?php
 /**
- * BlueDesk configuration TEMPLATE.
+ * Tamqod configuration TEMPLATE.
  * Copy this file to config.php on your server and fill in real values.
  * Never commit production credentials.
  */
@@ -10,8 +10,8 @@ if (!defined('APP_ROOT')) {
 
 return [
     'app' => [
-        'name'        => 'BlueDesk',
-        'base_url'    => 'https://www.bluedeskgroup.net',
+        'name'        => 'Tamqod',
+        'base_url'    => 'https://www.tamqod.online',
         'debug'       => false,
         'force_https' => true,
         'timezone'    => 'Africa/Cairo',

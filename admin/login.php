@@ -51,8 +51,8 @@ if (is_post()) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>تسجيل الدخول — <?php echo e(setting('site_name', 'BlueDesk')); ?> Admin</title>
-<link rel="icon" href="<?php echo e(asset(setting('favicon', 'assets/favicon.svg'))); ?>">
+<title>تسجيل الدخول — <?php echo e(setting('site_name', 'Tamqod')); ?> Admin</title>
+<link rel="icon" href="<?php echo e(asset(setting('favicon', 'assets/tamqod-favicon.png'))); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -63,9 +63,9 @@ if (is_post()) {
 <div class="login-wrap">
   <div class="login-card">
     <div class="login-logo">
-      <img src="<?php echo e(asset(setting('logo', 'assets/logo.svg'))); ?>" alt="<?php echo e(setting('site_name', 'BlueDesk')); ?>">
+      <img src="<?php echo e(asset(setting('logo', 'assets/tamqod-logo.png'))); ?>" alt="" aria-hidden="true">
     </div>
-    <h1>لوحة تحكم بلوديسك</h1>
+    <h1>لوحة تحكم تامكود</h1>
     <p class="sub">سجّل الدخول لإدارة محتوى الموقع</p>
 
     <?php if ($error !== ''): ?>

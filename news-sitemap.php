@@ -18,7 +18,7 @@ $newsPosts = db_fetch_all(
      LIMIT 500",
     [$publishedAfter, $publishedBefore]
 );
-$publicationName = setting('site_name', 'BlueDesk');
+$publicationName = setting('site_name', 'Tamqod');
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>

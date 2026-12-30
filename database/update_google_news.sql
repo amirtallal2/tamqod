@@ -1,4 +1,4 @@
--- BlueDesk Google News support
+-- Tamqod Google News support
 -- Run once against the production database before uploading the code package.
 ALTER TABLE blog_posts
   ADD COLUMN is_news TINYINT(1) NOT NULL DEFAULT 0 AFTER status,

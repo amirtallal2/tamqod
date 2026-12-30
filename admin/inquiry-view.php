@@ -51,8 +51,8 @@ if ($inquiry['status'] === 'new') {
     $inquiry['status'] = 'read';
 }
 
-$mailSubject = rawurlencode('رد على استفسارك — ' . setting('site_name', 'BlueDesk'));
-$mailBody = rawurlencode("مرحبًا {$inquiry['name']},\n\nشكرًا لتواصلك مع " . setting('site_name', 'BlueDesk') . ".\n\n");
+$mailSubject = rawurlencode('رد على استفسارك — ' . setting('site_name', 'Tamqod'));
+$mailBody = rawurlencode("مرحبًا {$inquiry['name']},\n\nشكرًا لتواصلك مع " . setting('site_name', 'Tamqod') . ".\n\n");
 $mailto = 'mailto:' . $inquiry['email'] . '?subject=' . $mailSubject . '&body=' . $mailBody;
 
 $adminTitle = 'تفاصيل الرسالة';

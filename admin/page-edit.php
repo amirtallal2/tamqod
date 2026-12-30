@@ -125,7 +125,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-group">
           <label for="canonical">Canonical URL (اختياري)</label>
-          <input class="form-control ltr" id="canonical" name="canonical" value="<?php echo e($page['canonical'] ?? ''); ?>" placeholder="https://www.bluedeskgroup.net/...">
+          <input class="form-control ltr" id="canonical" name="canonical" value="<?php echo e($page['canonical'] ?? ''); ?>" placeholder="https://www.tamqod.online/...">
         </div>
       </div>
     </div>

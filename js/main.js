@@ -1,4 +1,4 @@
-/* BlueDesk — Main Script: i18n, nav, animations, form */
+/* Tamqod — Main Script: i18n, nav, animations, form */
 (function () {
   'use strict';
 
@@ -30,7 +30,7 @@
       'hero.h1b': 'تدفع',
       'hero.h1c': 'مشروعك',
       'hero.h1d': 'للأمام',
-      'hero.lead': 'شركة بلوديسك شركة برمجيات مصرية متخصصة في تطوير المواقع وتطبيقات الجوال وأنظمة الأعمال والسحابة والذكاء الاصطناعي. نحول أفكارك إلى منتجات رقمية احترافية.',
+      'hero.lead': 'شركة تامكود شركة برمجيات مصرية متخصصة في تطوير المواقع وتطبيقات الجوال وأنظمة الأعمال والسحابة والذكاء الاصطناعي. نحول أفكارك إلى منتجات رقمية احترافية.',
       'hero.cta1': 'ابدأ مشروعك الآن',
       'hero.cta2': 'استعرض أعمالنا',
       'hero.stat1': 'مشروع منجز',
@@ -56,7 +56,7 @@
       'svc6.t': 'التجارة الإلكترونية',
       'svc6.d': 'متاجر إلكترونية متكاملة بأنظمة دفع وشحن ولوحات تحكم تزيد مبيعاتك عبر الإنترنت.',
       'svc.more': 'التفاصيل',
-      'why.tag': 'لماذا بلوديسك',
+      'why.tag': 'لماذا تامكود',
       'why.title': 'شريك تقني تثق به لنجاح رقمي حقيقي',
       'why.desc': 'نجمع بين الخبرة التقنية العميقة والفهم العميق لسوق الأعمال المصري لنقدم حلولًا عملية ونتائج قابلة للقياس.',
       'why.1.t': 'خبرة تقنية متعمقة',
@@ -126,7 +126,7 @@
       'test.tag': 'آراء عملائنا',
       'test.title': 'ماذا يقول عملاؤنا عنا',
       'test.desc': 'قصص نجاح حقيقية من عملاء وثقوا بنا وحققوا نتائج استثنائية.',
-      'test.1.q': 'فريق بلوديسك بنى لنا منصة تجارة إلكترونية زادت مبيعاتنا 300% خلال سنة واحدة. احترافية عالية والتزام كامل بالمواعيد.',
+      'test.1.q': 'فريق تامكود بنى لنا منصة تجارة إلكترونية زادت مبيعاتنا 300% خلال سنة واحدة. احترافية عالية والتزام كامل بالمواعيد.',
       'test.1.n': 'أحمد الشريف',
       'test.1.r': 'الرئيس التنفيذي، متجر النخبة',
       'test.2.q': 'الذكاء الاصطناعي الذي طوروه لنا أتمت عمليات خدمة العملاء وقلّص زمن الاستجابة إلى أقل من ثانية. تجربة رائعة.',
@@ -145,9 +145,9 @@
       'footer.rights': 'جميع الحقوق محفوظة',
       'footer.made': 'صُنع بحب في مصر',
       'about.title': 'من نحن',
-      'about.desc': 'تعرّف على شركة بلوديسك وقصة نجاحنا وقيمنا التي نعمل بها كل يوم.',
+      'about.desc': 'تعرّف على شركة تامكود وقصة نجاحنا وقيمنا التي نعمل بها كل يوم.',
       'about.h2': 'شريكك التقني الموثوق في رحلة التحول الرقمي',
-      'about.p1': 'شركة بلوديسك (BlueDesk) شركة برمجيات مصرية متخصصة في تطوير الحلول البرمجية المتكاملة. تأسست بهدف تمكين الشركات من التحول الرقمي من خلال منتجات تقنية عالية الجودة.',
+      'about.p1': 'شركة تامكود (Tamqod) شركة برمجيات مصرية متخصصة في تطوير الحلول البرمجية المتكاملة. تأسست بهدف تمكين الشركات من التحول الرقمي من خلال منتجات تقنية عالية الجودة.',
       'about.p2': 'نؤمن أن التكنولوجيا يجب أن تكون في متناول الجميع، لذلك نقدم حلولًا برمجية بأسعار عادلة وجودة عالمية، مدعومة بفريق من أفضل المطورين والمصممين والمهندسين في مصر.',
       'about.ck1': 'أكثر من 150 مشروع برمجي منجز',
       'about.ck2': 'فريق من 40+ مطورًا ومهندسًا محترفًا',
@@ -240,7 +240,7 @@
       'contact.hours.t': 'ساعات العمل',
       'contact.hours.d': 'السبت - الخميس: 9 صباحًا - 6 مساءً',
       'contact.map.h2': 'موقعنا على الخريطة',
-      'contact.map.a': 'خريطة موقع شركة بلوديسك في القاهرة الجديدة',
+      'contact.map.a': 'خريطة موقع شركة تامكود في القاهرة الجديدة',
       'blog.title': 'المدونة',
       'blog.all': 'كل المقالات',
       'blog.search': 'بحث في المقالات',
@@ -249,7 +249,7 @@
       'blog.no-results': 'لا توجد نتائج',
       'blog.no-posts': 'لا توجد مقالات منشورة بعد',
       'blog.try-search': 'جرّب كلمات بحث أخرى.',
-      'blog.follow': 'تابعنا قريبًا للاطلاع على أحدث مقالات BlueDesk.',
+      'blog.follow': 'تابعنا قريبًا للاطلاع على أحدث مقالات Tamqod.',
       'blog.results-for': 'نتائج البحث عن:',
       'blog.read-time': 'دقائق قراءة',
       'blog.tags': 'الوسوم:',
@@ -258,12 +258,12 @@
       'blog.trusted': 'محتوى تقني موثوق',
       'blog.aside': 'أفكار عملية تساعدك على تطوير أعمالك ومنتجاتك الرقمية.',
       'blog.contact': 'تواصل مع فريقنا',
-      'brand': 'BlueDesk',
-      'meta.desc.ar': 'شركة بلوديسك - شركة برمجيات مصرية متخصصة في تطوير الويب وتطبيقات الجوال وأنظمة الأعمال والسحابة والذكاء الاصطناعي والتجارة الإلكترونية. حلول برمجية متكاملة بجودة عالمية.',
-      'meta.desc.about': 'تعرّف على شركة بلوديسك، شركة برمجيات مصرية رائدة في الحلول الرقمية المتكاملة. فريق من الخبراء وقيم تصنع الفرق.',
-      'meta.desc.services': 'خدمات بلوديسك البرمجية: تطوير مواقع الويب، تطبيقات الجوال، أنظمة ERP وCRM، الحوسبة السحابية، الذكاء الاصطناعي والتجارة الإلكترونية.',
-      'meta.desc.portfolio': 'استعرض أعمال شركة بلوديسك ومشاريعنا المنجزة في تطوير الويب والتطبيقات والأنظمة الذكية والتجارة الإلكترونية.',
-      'meta.desc.contact': 'تواصل مع شركة بلوديسك للحصول على استشارة مجانية وعرض سعر لمشروعك البرمجي. فريقنا جاهز لخدمتك.'
+      'brand': 'تامكود',
+      'meta.desc.ar': 'شركة تامكود - شركة برمجيات مصرية متخصصة في تطوير الويب وتطبيقات الجوال وأنظمة الأعمال والسحابة والذكاء الاصطناعي والتجارة الإلكترونية. حلول برمجية متكاملة بجودة عالمية.',
+      'meta.desc.about': 'تعرّف على شركة تامكود، شركة برمجيات مصرية رائدة في الحلول الرقمية المتكاملة. فريق من الخبراء وقيم تصنع الفرق.',
+      'meta.desc.services': 'خدمات تامكود البرمجية: تطوير مواقع الويب، تطبيقات الجوال، أنظمة ERP وCRM، الحوسبة السحابية، الذكاء الاصطناعي والتجارة الإلكترونية.',
+      'meta.desc.portfolio': 'استعرض أعمال شركة تامكود ومشاريعنا المنجزة في تطوير الويب والتطبيقات والأنظمة الذكية والتجارة الإلكترونية.',
+      'meta.desc.contact': 'تواصل مع شركة تامكود للحصول على استشارة مجانية وعرض سعر لمشروعك البرمجي. فريقنا جاهز لخدمتك.'
     },
     en: {
       'nav.home': 'Home',
@@ -278,7 +278,7 @@
       'hero.h1b': 'Solutions That',
       'hero.h1c': 'Drive Your',
       'hero.h1d': 'Business Forward',
-      'hero.lead': 'BlueDesk is an Egyptian software company specializing in web development, mobile apps, business systems, cloud computing and AI. We turn your ideas into professional digital products.',
+      'hero.lead': 'Tamqod is an Egyptian software company specializing in web development, mobile apps, business systems, cloud computing and AI. We turn your ideas into professional digital products.',
       'hero.cta1': 'Start Your Project',
       'hero.cta2': 'View Our Work',
       'hero.stat1': 'Projects Delivered',
@@ -304,7 +304,7 @@
       'svc6.t': 'E-Commerce',
       'svc6.d': 'Complete online stores with payment, shipping and dashboards that grow your sales.',
       'svc.more': 'Details',
-      'why.tag': 'Why BlueDesk',
+      'why.tag': 'Why Tamqod',
       'why.title': 'A Tech Partner You Trust for Real Digital Success',
       'why.desc': 'We combine deep technical expertise with a thorough understanding of the Egyptian market to deliver practical solutions and measurable results.',
       'why.1.t': 'Deep Technical Expertise',
@@ -374,7 +374,7 @@
       'test.tag': 'Testimonials',
       'test.title': 'What Our Clients Say',
       'test.desc': 'Real success stories from clients who trusted us and achieved exceptional results.',
-      'test.1.q': 'The BlueDesk team built us an e-commerce platform that increased our sales by 300% in one year. Highly professional and fully on schedule.',
+      'test.1.q': 'The Tamqod team built us an e-commerce platform that increased our sales by 300% in one year. Highly professional and fully on schedule.',
       'test.1.n': 'Ahmed El-Sharif',
       'test.1.r': 'CEO, Elite Store',
       'test.2.q': 'The AI solution they built automated our customer service and cut response time to under one second. A fantastic experience.',
@@ -393,9 +393,9 @@
       'footer.rights': 'All rights reserved',
       'footer.made': 'Made with love in Egypt',
       'about.title': 'About Us',
-      'about.desc': 'Learn about BlueDesk, our success story and the values we live by every day.',
+      'about.desc': 'Learn about Tamqod, our success story and the values we live by every day.',
       'about.h2': 'Your Trusted Tech Partner on the Digital Transformation Journey',
-      'about.p1': 'BlueDesk is an Egyptian software company specializing in full-cycle software solutions. Founded to empower businesses through high-quality digital products.',
+      'about.p1': 'Tamqod is an Egyptian software company specializing in full-cycle software solutions. Founded to empower businesses through high-quality digital products.',
       'about.p2': 'We believe technology should be accessible to everyone, so we deliver software solutions at fair prices with world-class quality, backed by Egypt’s best developers, designers and engineers.',
       'about.ck1': '150+ software projects delivered',
       'about.ck2': 'A team of 40+ professional developers & engineers',
@@ -488,7 +488,7 @@
       'contact.hours.t': 'Working Hours',
       'contact.hours.d': 'Sat - Thu: 9 AM - 6 PM',
       'contact.map.h2': 'Find Us on the Map',
-      'contact.map.a': 'Map showing BlueDesk office location in New Cairo',
+      'contact.map.a': 'Map showing Tamqod office location in New Cairo',
       'blog.title': 'Blog',
       'blog.all': 'All articles',
       'blog.search': 'Search articles',
@@ -497,7 +497,7 @@
       'blog.no-results': 'No results found',
       'blog.no-posts': 'No articles published yet',
       'blog.try-search': 'Try different search terms.',
-      'blog.follow': 'Check back soon for the latest BlueDesk articles.',
+      'blog.follow': 'Check back soon for the latest Tamqod articles.',
       'blog.results-for': 'Search results for:',
       'blog.read-time': 'min read',
       'blog.tags': 'Tags:',
@@ -506,12 +506,12 @@
       'blog.trusted': 'Trusted technology insights',
       'blog.aside': 'Practical ideas to help you grow your business and digital products.',
       'blog.contact': 'Talk to our team',
-      'brand': 'BlueDesk',
-      'meta.desc.ar': 'BlueDesk — Egyptian software company specializing in web development, mobile apps, business systems, cloud computing, AI and e-commerce.',
-      'meta.desc.about': 'About BlueDesk, a leading Egyptian software company delivering full-cycle digital solutions with expert teams and real values.',
-      'meta.desc.services': 'BlueDesk software services: web development, mobile apps, ERP & CRM systems, cloud computing, AI and e-commerce.',
-      'meta.desc.portfolio': 'Explore BlueDesk portfolio — projects in web development, mobile apps, smart systems and e-commerce.',
-      'meta.desc.contact': 'Contact BlueDesk for a free consultation and a custom software project quote. Our team is ready to serve you.'
+      'brand': 'Tamqod',
+      'meta.desc.ar': 'Tamqod — Egyptian software company specializing in web development, mobile apps, business systems, cloud computing, AI and e-commerce.',
+      'meta.desc.about': 'About Tamqod, a leading Egyptian software company delivering full-cycle digital solutions with expert teams and real values.',
+      'meta.desc.services': 'Tamqod software services: web development, mobile apps, ERP & CRM systems, cloud computing, AI and e-commerce.',
+      'meta.desc.portfolio': 'Explore Tamqod portfolio — projects in web development, mobile apps, smart systems and e-commerce.',
+      'meta.desc.contact': 'Contact Tamqod for a free consultation and a custom software project quote. Our team is ready to serve you.'
     }
   };
 
@@ -770,6 +770,51 @@
   /* ---------- Footer year ---------- */
   const yEl = document.getElementById('year');
   if (yEl) yEl.textContent = new Date().getFullYear();
+
+  /* ---------- Video preview fallback ---------- */
+  document.querySelectorAll('.testimonial-video video').forEach((video) => {
+    if (video.getAttribute('poster')) return;
+    const source = video.querySelector('source');
+    const sourceUrl = source ? source.src : video.currentSrc || video.src;
+    if (!sourceUrl) return;
+
+    const probe = document.createElement('video');
+    probe.muted = true;
+    probe.playsInline = true;
+    probe.preload = 'metadata';
+    probe.crossOrigin = 'anonymous';
+    const releaseProbe = () => {
+      probe.removeAttribute('src');
+      probe.load();
+    };
+    probe.addEventListener('loadedmetadata', () => {
+      const duration = Number.isFinite(probe.duration) ? probe.duration : 0;
+      probe.currentTime = duration > 0 ? Math.min(1, Math.max(.1, duration * .1)) : 0;
+    }, { once: true });
+    probe.addEventListener('seeked', () => {
+      if (!probe.videoWidth || !probe.videoHeight) {
+        releaseProbe();
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 640 / probe.videoWidth);
+      canvas.width = Math.round(probe.videoWidth * scale);
+      canvas.height = Math.round(probe.videoHeight * scale);
+      const context = canvas.getContext('2d');
+      if (context) {
+        try {
+          context.drawImage(probe, 0, 0, canvas.width, canvas.height);
+          video.poster = canvas.toDataURL('image/jpeg', .82);
+        } catch (error) {
+          // Keep the native video controls available if the browser blocks canvas export.
+        }
+      }
+      releaseProbe();
+    }, { once: true });
+    probe.addEventListener('error', releaseProbe, { once: true });
+    probe.src = sourceUrl;
+    probe.load();
+  });
 
   /* ---------- Init ---------- */
   applyLang(lang);

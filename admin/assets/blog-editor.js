@@ -1,4 +1,4 @@
-/* BlueDesk article editor: Word-like formatting with safe rich-text paste. */
+/* Tamqod article editor: Word-like formatting with safe rich-text paste. */
 (function () {
   'use strict';
 

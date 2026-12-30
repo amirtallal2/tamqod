@@ -1,4 +1,4 @@
-/* BlueDesk Admin — interactions */
+/* Tamqod Admin — interactions */
 (function () {
   'use strict';
 

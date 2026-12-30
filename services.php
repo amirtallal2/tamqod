@@ -58,7 +58,7 @@ require __DIR__ . '/includes/site-header.php';
     <section class="section section-alt" aria-labelledby="svc-why-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="why.tag">لماذا بلوديسك</span></p>
+          <p class="section-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="why.tag">لماذا تامكود</span></p>
           <h2 id="svc-why-title" data-ar="<?= e(setting('why_title_ar')) ?>" data-en="<?= e(setting('why_title_en')) ?>"><?= e(setting('why_title_ar')) ?></h2>
         </div>
         <div class="cards">

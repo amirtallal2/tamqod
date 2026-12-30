@@ -184,7 +184,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <div class="panel">
-  <div class="panel-head"><h2>قسم "لماذا بلوديسك؟"</h2><a class="link" href="features.php?section=why">إدارة المزايا (البطاقات)</a></div>
+  <div class="panel-head"><h2>قسم "لماذا تامكود؟"</h2><a class="link" href="features.php?section=why">إدارة المزايا (البطاقات)</a></div>
   <form method="post" action="homepage.php" enctype="multipart/form-data" data-loading>
     <?php echo csrf_field(); ?><input type="hidden" name="action" value="save_why">
     <div class="panel-body">

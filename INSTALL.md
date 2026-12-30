@@ -1,6 +1,6 @@
-# BlueDesk — دليل التثبيت والتشغيل
+# Tamqod — دليل التثبيت والتشغيل
 
-موقع شركة بلوديسك (BlueDesk) — موقع تعريفي ثنائي اللغة (عربي/إنجليزي) مع لوحة تحكم كاملة مبنية بـ PHP وMySQL.
+موقع شركة تامكود (Tamqod) — موقع تعريفي ثنائي اللغة (عربي/إنجليزي) مع لوحة تحكم كاملة مبنية بـ PHP وMySQL.
 
 ---
 
@@ -18,7 +18,7 @@
 ## هيكل المشروع
 
 ```
-bluedesk/
+tamqod/
 ├── admin/              لوحة التحكم (عربي RTL)
 │   ├── assets/         CSS/JS الخاص باللوحة
 │   ├── includes/       header/footer
@@ -43,7 +43,7 @@ bluedesk/
 
 ### 1) نسخ الملفات
 انسخ المشروع إلى مجلد الموقع، مثال XAMPP:
-`C:\xampp\htdocs\bluedesk`
+`C:\xampp\htdocs\tamqod`
 
 ### 2) إنشاء قاعدة البيانات
 من phpMyAdmin أو سطر الأوامر:
@@ -67,8 +67,8 @@ copy config\config.example.php config\config.php
 
 ```php
 'app' => [
-    'name'     => 'BlueDesk',
-    'base_url' => 'https://www.bluedeskgroup.net', // بدون / في النهاية
+    'name'     => 'Tamqod',
+    'base_url' => 'https://www.tamqod.online', // بدون / في النهاية
     'debug'    => false,
     'upload_dir' => APP_ROOT . '/uploads',
     'upload_url' => '/uploads',
@@ -86,10 +86,10 @@ copy config\config.example.php config\config.php
 - في الإنتاج: اترك `force_https => true`، وثبّت شهادة HTTPS. إذا كان الخادم خلف Proxy موثوق ينهي TLS، اضبط `trust_proxy_headers => true` فقط بعد التأكد أن الـ Proxy يستبدل `X-Forwarded-Proto` ولا يسمح بالوصول المباشر إلى التطبيق.
 - استخدم مستخدم MySQL مخصصًا بصلاحيات محدودة بدل `root`.
 - عند النشر على HTTPS حدّث `base_url` إلى `https://...`.
-- نطاق الإنتاج مضبوط على `https://www.bluedeskgroup.net`؛ اضبط DNS للنطاقين `bluedeskgroup.net` و`www.bluedeskgroup.net` وشهادة SSL قبل فتح الموقع لمحركات البحث.
+- نطاق الإنتاج مضبوط على `https://www.tamqod.online`؛ اضبط DNS للنطاق و`www.tamqod.online` وشهادة SSL قبل فتح الموقع لمحركات البحث.
 - الصور الجديدة بصيغ JPG/PNG وGIF الثابتة تتحول عند الرفع إلى WebP، وتُحفظ الأصول في `uploads/.originals/` المحمي من الوصول المباشر. صور GIF المتحركة تبقى GIF للحفاظ على الحركة. ارفع الصور من لوحة الإدارة؛ يجب أن يدعم PHP GD صيغة WebP.
 - لتحويل الصور القديمة الموجودة في `uploads/` مرة واحدة بعد النشر، شغّل من مجلد الموقع: `php scripts/generate-upload-image-variants.php`.
-- `sitemap.php` و`robots.txt` مهيآن تلقائيًا للدومين وخريطة المحتوى؛ الخريطة تتحدث مع الصفحات المنشورة والمشاريع والمقالات والصور المرتبطة بها. الصور التي لم تُربط بمحتوى منشور تبقى خاصة بمكتبة الوسائط ولا تُدرج في خريطة الموقع. أرسل `https://www.bluedeskgroup.net/sitemap.php` مرة واحدة إلى Google Search Console بعد تفعيل DNS وSSL؛ محرك البحث يقرر وقت إعادة الزحف ولا توجد طريقة مضمونة لفهرسة فورية.
+- `sitemap.php` و`robots.txt` مهيآن تلقائيًا للدومين وخريطة المحتوى؛ الخريطة تتحدث مع الصفحات المنشورة والمشاريع والمقالات والصور المرتبطة بها. الصور التي لم تُربط بمحتوى منشور تبقى خاصة بمكتبة الوسائط ولا تُدرج في خريطة الموقع. أرسل `https://www.tamqod.online/sitemap.php` مرة واحدة إلى Google Search Console بعد تفعيل DNS وSSL؛ محرك البحث يقرر وقت إعادة الزحف ولا توجد طريقة مضمونة لفهرسة فورية.
 
 ### 4) صلاحيات المجلدات
 تأكد أن `uploads/` قابلة للكتابة:
@@ -125,7 +125,7 @@ C:\xampp\php\php.exe scripts\setup-admin.php
 | الوحدة | الوظيفة |
 |---|---|
 | لوحة التحكم | إحصائيات، مخطط الرسائل (6 أشهر)، آخر النشاطات |
-| الصفحة الرئيسية | الهيرو، لماذا بلوديسك، من نحن، العناوين، الإحصائيات، خطوات العمل |
+| الصفحة الرئيسية | الهيرو، لماذا تامكود، من نحن، العناوين، الإحصائيات، خطوات العمل |
 | الفروع | إضافة/تعديل/حذف الفروع، تعيين الرئيسي، خرائط جوجل |
 | الصفحات | الصفحات الأساسية + صفحات مخصصة (محتوى HTML وSEO) |
 | المدونة | مقالات عربية/إنجليزية، وسوم وتصنيفات، مسودات وجدولة نشر، صور آمنة، وSEO لكل مقال |
@@ -174,8 +174,8 @@ C:\xampp\php\php.exe scripts\setup-admin.php
 ```nginx
 server {
     listen 80;
-    server_name bluedeskgroup.net www.bluedeskgroup.net;
-    root /var/www/bluedesk;
+    server_name tamqod.online www.tamqod.online;
+    root /var/www/tamqod;
     index index.php;
 
     location / {
@@ -219,7 +219,7 @@ server {
 |---|---|
 | خطأ 500 | راجع `C:\xampp\apache\logs\error.log` أو سجل PHP. مؤقتًا فعّل `debug => true`. |
 | خطأ اتصال قاعدة البيانات | تأكد من تشغيل MySQL وصحة بيانات `config/config.php`. |
-| الصور لا تظهر بعد الرفع | تأكد من صلاحيات `uploads/` وصحة `upload_url`. |
+| الصور والفيديوهات لا تظهر بعد النشر | في `config/config.php` اجعل `base_url` يطابق جذر الدومين، مثل `https://www.tamqod.online`، واجعل `upload_url` يطابق مسار مجلد `uploads` من جذر الدومين، مثل `/uploads`. لا تضف مجلد المشروع إلى المسار إذا كان الدومين يفتح الموقع مباشرة من جذر المشروع. تأكد أيضًا من صلاحيات قراءة `uploads/`. |
 | الدخول لا يعمل | شغّل `C:\xampp\php\php.exe scripts\setup-admin.php` لإنشاء أول مدير أو إعادة تعيين كلمة مرور مدير قائم. |
 | MySQL لا يعمل في XAMPP | `C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini` |
 

@@ -125,7 +125,7 @@ require __DIR__ . '/includes/site-header.php';
     <section class="section section-alt" aria-labelledby="why-title">
       <div class="container features">
         <div class="reveal">
-          <p class="section-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="why.tag">لماذا بلوديسك</span></p>
+          <p class="section-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> <span data-i18n="why.tag">لماذا تامكود</span></p>
           <h2 id="why-title" style="font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;line-height:1.35;margin:.9rem 0" data-ar="<?= e(setting('why_title_ar')) ?>" data-en="<?= e(setting('why_title_en')) ?>"><?= e(setting('why_title_ar')) ?></h2>
           <p style="color:var(--ink-soft);line-height:1.85;margin-bottom:2rem" data-ar="<?= e(setting('why_desc_ar')) ?>" data-en="<?= e(setting('why_desc_en')) ?>"><?= e(setting('why_desc_ar')) ?></p>
           <div class="feature-list">
@@ -220,11 +220,12 @@ require __DIR__ . '/includes/site-header.php';
         <div class="testimonials">
           <?php foreach ($testimonials as $t): ?>
           <?php $testimonialVideo = testimonial_video_asset($t['video_path'] ?? null); ?>
+          <?php $testimonialPoster = $testimonialVideo !== '' ? testimonial_video_poster($t['video_path'] ?? null) : ''; ?>
           <article class="testimonial reveal<?= $testimonialVideo !== '' ? ' has-video' : '' ?>">
             <?php if ($testimonialVideo !== ''): ?>
             <div class="testimonial-video">
               <div class="testimonial-video-label"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> <span data-ar="شاهد رأي العميل بالفيديو" data-en="Watch the client video review">شاهد رأي العميل بالفيديو</span></div>
-              <video controls playsinline preload="none" aria-label="<?= e($t['name_ar']) ?> — <?= e($t['name_en']) ?>">
+              <video controls playsinline preload="none"<?= $testimonialPoster !== '' ? ' poster="' . e($testimonialPoster) . '"' : '' ?> aria-label="<?= e($t['name_ar']) ?> — <?= e($t['name_en']) ?>">
                 <source src="<?= e($testimonialVideo) ?>" type="<?= str_ends_with((string) $t['video_path'], '.webm') ? 'video/webm' : 'video/mp4' ?>">
                 <span data-ar="متصفحك لا يدعم تشغيل الفيديو." data-en="Your browser does not support video playback.">متصفحك لا يدعم تشغيل الفيديو.</span>
               </video>

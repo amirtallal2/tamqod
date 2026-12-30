@@ -47,8 +47,8 @@ if (is_post()) {
     if ($status === 'published' && $publishedAt === null && !$dateError) $publishedAt = date('Y-m-d H:i:s');
     $canonical = input('canonical');
     $canonicalOk = $canonical === '' || safe_http_url($canonical) !== '';
-    $author = mb_substr(input('author_name', setting('site_name','BlueDesk')),0,120);
-    if ($author === '') $author = setting('site_name','BlueDesk');
+    $author = mb_substr(input('author_name', setting('site_name','Tamqod')),0,120);
+    if ($author === '') $author = setting('site_name','Tamqod');
     $altAr = mb_substr(input('image_alt_ar'),0,255);
     $altEn = mb_substr(input('image_alt_en'),0,255);
     $metaTitleAr = input('meta_title_ar');
@@ -214,7 +214,7 @@ require __DIR__ . '/includes/header.php';
     </div><span class="hint">تقدر تنسخ من Word أو Google Docs أو صفحة ويب وتلصق هنا. التنسيق الشائع والصور والجداول سيظهروا في المقال بعد الحفظ، مع إزالة الأكواد غير الآمنة.</span></div>
     <div class="form-group"><label for="tags_ar">وسوم عربية (افصل بينها بفاصلة)</label><input class="form-control" id="tags_ar" name="tags_ar" value="<?= e($tagTextAr) ?>" maxlength="2000"></div>
     <div class="form-group"><label for="tags_en">English tags (comma separated)</label><input class="form-control ltr" id="tags_en" name="tags_en" value="<?= e($tagTextEn) ?>" maxlength="2000"></div>
-    <div class="form-group"><label for="author_name">اسم الكاتب</label><input class="form-control" id="author_name" name="author_name" value="<?= e($post['author_name'] ?? setting('site_name','BlueDesk')) ?>" maxlength="120"></div>
+    <div class="form-group"><label for="author_name">اسم الكاتب</label><input class="form-control" id="author_name" name="author_name" value="<?= e($post['author_name'] ?? setting('site_name','Tamqod')) ?>" maxlength="120"></div>
     <div class="form-group"><label for="status">الحالة</label><select class="form-control" id="status" name="status"><option value="draft" <?= ($post['status'] ?? 'draft')==='draft'?'selected':'' ?>>مسودة</option><option value="published" <?= ($post['status'] ?? '')==='published'?'selected':'' ?>>منشور / مجدول</option></select></div>
     <div class="form-group"><label for="published_at">موعد النشر حسب توقيت جهازك</label><input class="form-control ltr" type="datetime-local" id="published_at" name="published_at" value="<?= e($publishedLocal) ?>" data-local-datetime-input data-utc-value="<?= e($publishedUtcValue) ?>"><span class="hint">الموعد يُحفظ كوقت عالمي ثم يظهر لكل زائر حسب منطقته الزمنية.</span></div>
     <div class="form-group full"><label>الظهور في أخبار Google</label><label class="switch"><input type="checkbox" name="is_news" value="1" <?= !empty($post['is_news']) ? 'checked' : '' ?>> هذا خبر أصلي وحديث</label><span class="hint">اختره للأخبار الفعلية مثل إطلاق منتج أو إعلان شركة. الخريطة تشمل الخبر المنشور خلال أول 48 ساعة فقط؛ لا ترسل رابطها إلى Search Console قبل وجود خبر حديث منشور.</span></div>

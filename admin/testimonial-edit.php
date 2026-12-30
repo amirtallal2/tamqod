@@ -128,8 +128,9 @@ require __DIR__ . '/includes/header.php';
           <input class="form-control" id="video_file" name="video_file" type="file" accept="video/mp4,video/webm,.mp4,.webm">
           <span class="hint">الصيغ المدعومة MP4 وWebM، بحد أقصى <?php echo (int) round(testimonial_video_max_size() / 1048576); ?> ميجابايت. سيظهر الفيديو داخل بطاقة الرأي ويمكن تشغيله من الصفحة نفسها.</span>
           <?php $videoPreview = testimonial_video_asset($item['video_path'] ?? null); ?>
+          <?php $videoPoster = $videoPreview !== '' ? testimonial_video_poster($item['video_path'] ?? null) : ''; ?>
           <?php if ($videoPreview !== ''): ?>
-            <video class="testimonial-admin-video" controls playsinline preload="metadata" aria-label="معاينة فيديو رأي العميل">
+            <video class="testimonial-admin-video" controls playsinline preload="metadata"<?php echo $videoPoster !== '' ? ' poster="' . e($videoPoster) . '"' : ''; ?> aria-label="معاينة فيديو رأي العميل">
               <source src="<?php echo e($videoPreview); ?>" type="<?php echo str_ends_with((string) $item['video_path'], '.webm') ? 'video/webm' : 'video/mp4'; ?>">
             </video>
             <label class="switch"><input type="checkbox" name="remove_video"> إزالة الفيديو الحالي</label>

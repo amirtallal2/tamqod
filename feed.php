@@ -2,7 +2,7 @@
 require_once __DIR__ . '/includes/functions.php';
 header('Content-Type: application/rss+xml; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
-$siteName=setting('site_name','BlueDesk');
+$siteName=setting('site_name','Tamqod');
 $now=app_now();
 $items=db_fetch_all("SELECT p.slug,p.title_ar,p.title_en,p.excerpt_ar,p.excerpt_en,p.content_ar,p.content_en,p.cover_image,p.author_name,p.published_at,p.updated_at,c.title_ar AS category_ar FROM blog_posts p LEFT JOIN blog_categories c ON c.id=p.category_id WHERE p.status='published' AND p.published_at<=? ORDER BY p.published_at DESC LIMIT 30",[$now]);
 $xml=static fn($value): string => htmlspecialchars((string)$value,ENT_XML1|ENT_QUOTES,'UTF-8');
@@ -12,7 +12,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 <channel>
   <title><?= $xml($siteName.' Blog') ?></title>
   <link><?= $xml(url('blog')) ?></link>
-  <description><?= $xml(setting('seo_desc_ar','مقالات ونصائح تقنية من BlueDesk.')) ?></description>
+  <description><?= $xml(setting('seo_desc_ar','مقالات ونصائح تقنية من Tamqod.')) ?></description>
   <language>ar</language>
   <lastBuildDate><?= $items ? date(DATE_RSS,strtotime($items[0]['updated_at'] ?: $items[0]['published_at'])) : date(DATE_RSS) ?></lastBuildDate>
   <atom:link href="<?= $xml(url('feed.php')) ?>" rel="self" type="application/rss+xml" />

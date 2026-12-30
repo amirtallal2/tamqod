@@ -10,7 +10,7 @@ require __DIR__ . '/includes/site-header.php';
     <section class="page-header">
       <div class="container">
         <h1 data-i18n="about.title">من نحن</h1>
-        <p data-i18n="about.desc">تعرّف على شركة بلوديسك وقصة نجاحنا وقيمنا التي نعمل بها كل يوم.</p>
+        <p data-i18n="about.desc">تعرّف على شركة تامكود وقصة نجاحنا وقيمنا التي نعمل بها كل يوم.</p>
         <nav class="breadcrumb" aria-label="مسار التنقل">
           <a href="index.php" data-i18n="nav.home">الرئيسية</a>
           <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>

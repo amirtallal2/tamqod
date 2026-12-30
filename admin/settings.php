@@ -188,9 +188,9 @@ require __DIR__ . '/includes/header.php';
       <div class="form-grid" style="margin-top:.6rem">
         <?php
         $logos = [
-            'logo' => ['label' => 'الشعار الأساسي (خلفية فاتحة)', 'value' => setting('logo', 'assets/logo.svg')],
-            'logo_white' => ['label' => 'الشعار الأبيض (خلفية داكنة)', 'value' => setting('logo_white', 'assets/logo-white.svg')],
-            'favicon' => ['label' => 'أيقونة المتصفح (Favicon)', 'value' => setting('favicon', 'assets/favicon.svg')],
+            'logo' => ['label' => 'شعار تامكود (خلفية فاتحة)', 'value' => setting('logo', 'assets/tamqod-logo.png')],
+            'logo_white' => ['label' => 'شعار تامكود (خلفية داكنة)', 'value' => setting('logo_white', 'assets/tamqod-logo.png')],
+            'favicon' => ['label' => 'أيقونة تامكود للمتصفح', 'value' => setting('favicon', 'assets/tamqod-favicon.png')],
         ];
         foreach ($logos as $key => $meta): ?>
           <div class="form-group">
@@ -212,7 +212,7 @@ require __DIR__ . '/includes/header.php';
   <div class="panel">
     <div class="panel-head"><h2><i class="fa-solid fa-palette" style="color:var(--yellow-dark);margin-inline-end:.45rem"></i> ألوان العلامة التجارية</h2></div>
     <div class="panel-body">
-      <p class="help-box"><b>ملاحظة:</b> هذه الألوان مستخرجة من شعار بلوديسك وتُستخدم في أزرار الموقع والعناوين والتفاصيل.</p>
+      <p class="help-box"><b>ملاحظة:</b> هذه الألوان مستخرجة من شعار تامكود وتُستخدم في أزرار الموقع والعناوين والتفاصيل.</p>
       <div class="form-grid">
         <?php
         $colors = [

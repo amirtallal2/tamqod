@@ -36,7 +36,7 @@ $criticalImageSrcset = $criticalImage !== '' ? asset_srcset($criticalImage) : ''
 $criticalImage = $criticalImage !== '' ? asset($criticalImage) : '';
 $headTitle = $meta[$documentLang === 'en' ? 'title_en' : 'title_ar'];
 $headDesc = $meta[$documentLang === 'en' ? 'desc_en' : 'desc_ar'];
-$siteName   = setting('site_name', 'BlueDesk');
+$siteName   = setting('site_name', 'Tamqod');
 $headerNav  = db_fetch_all("SELECT * FROM nav_items WHERE location = 'header' AND is_active = 1 ORDER BY sort_order, id");
 $branches   = db_fetch_all("SELECT * FROM branches WHERE is_active = 1 ORDER BY is_main DESC, sort_order, id");
 $currentFile = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
@@ -67,8 +67,8 @@ if ($alternateAr === '' && $alternateEn === '' && $pageSlug !== 'blog' && $canon
     $alternateEn = url_with_language($canonical, 'en');
 }
 $styleVersion = (string) (filemtime(APP_ROOT . '/css/style.css') ?: 1);
-$logo       = setting('logo', 'assets/logo.svg');
-$favicon    = setting('favicon', 'assets/favicon.svg');
+$logo       = setting('logo', 'assets/tamqod-logo.png');
+$favicon    = setting('favicon', 'assets/tamqod-favicon.png');
 $colorRed   = safe_css_color(setting('color_red', '#e53935'), '#e53935');
 $colorBlue  = safe_css_color(setting('color_blue', '#4285f4'), '#4285f4');
 $colorYellow= safe_css_color(setting('color_yellow', '#fbbc04'), '#fbbc04');
@@ -86,7 +86,7 @@ $org = [
         [
             '@type'       => 'Organization',
             'name'        => $siteName,
-            'alternateName'=> 'بلوديسك',
+            'alternateName'=> 'تامكود',
             'url'         => url(),
             'logo'        => asset($logo),
             'email'       => setting('email'),
@@ -174,8 +174,9 @@ foreach ($branches as $b) {
 
   <header class="navbar" role="banner">
     <div class="container nav-inner">
-      <a href="<?= e(url('index.php')) ?>" class="brand" aria-label="<?= e($siteName) ?>">
-        <img src="<?= e(asset($logo)) ?>"<?= asset_srcset_attributes($logo, '160px') ?> alt="<?= e($siteName) ?>" width="160" height="44" fetchpriority="low" decoding="async">
+      <a href="<?= e(url('index.php')) ?>" class="brand" aria-label="تامكود" data-i18n-attr="aria-label:brand">
+        <img src="<?= e(asset($logo)) ?>" alt="" width="54" height="48" fetchpriority="low" decoding="async">
+        <span class="brand-word" data-i18n="brand">تامكود</span>
       </a>
       <nav class="nav-links" id="mainNav" role="navigation" aria-label="القائمة الرئيسية">
         <?php foreach ($headerNav as $item): ?>

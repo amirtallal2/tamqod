@@ -27,19 +27,19 @@ $items = db_fetch_all('SELECT * FROM features WHERE section = ? ORDER BY sort_or
 $colors = ['blue' => 'أزرق', 'green' => 'أخضر', 'yellow' => 'أصفر', 'red' => 'أحمر'];
 
 $adminTitle = 'المزايا والقيم';
-$adminSubtitle = 'بطاقات "لماذا بلوديسك" وقيم الشركة';
+$adminSubtitle = 'بطاقات "لماذا تامكود" وقيم الشركة';
 $adminActive = 'features';
 require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="page-head">
-  <div><h1>المزايا والقيم</h1><p class="sub">تظهر مزايا "لماذا بلوديسك" في الرئيسية، والقيم في صفحة من نحن.</p></div>
+  <div><h1>المزايا والقيم</h1><p class="sub">تظهر مزايا "لماذا تامكود" في الرئيسية، والقيم في صفحة من نحن.</p></div>
   <div class="actions"><a class="btn btn-primary" href="feature-edit.php?section=<?php echo e($section); ?>"><i class="fa-solid fa-plus"></i> عنصر جديد</a></div>
 </div>
 
 <div class="panel">
   <div class="section-tabs">
-    <a href="features.php?section=why" class="<?php echo $section === 'why' ? 'active' : ''; ?>">لماذا بلوديسك (Why)</a>
+    <a href="features.php?section=why" class="<?php echo $section === 'why' ? 'active' : ''; ?>">لماذا تامكود (Why)</a>
     <a href="features.php?section=value" class="<?php echo $section === 'value' ? 'active' : ''; ?>">قيم الشركة (Values)</a>
   </div>
   <div class="panel-body p0">

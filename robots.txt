@@ -8,4 +8,4 @@ Disallow: /scripts/
 Disallow: /blog-post.php
 Disallow: /blog.php
 
-Sitemap: https://www.bluedeskgroup.net/sitemap.php
+Sitemap: https://www.tamqod.online/sitemap.php

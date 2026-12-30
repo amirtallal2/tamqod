@@ -21,7 +21,7 @@ $pageSlug = 'portfolio';
 $projectDemoUrl = $project && !empty($project['show_demo'])
     ? safe_http_url((string) $project['link'])
     : '';
-$siteName = setting('site_name', 'BlueDesk');
+$siteName = setting('site_name', 'Tamqod');
 
 if ($project) {
     $canonical = url('project.php?id=' . (int) $project['id']);

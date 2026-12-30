@@ -413,7 +413,7 @@ function url_with_language(string $href, string $language): string
     return $result;
 }
 
-/** Move legacy local /bluedesk/uploads URLs to the configured production upload path. */
+/** Move legacy project-subdirectory upload URLs to the configured upload path. */
 function normalize_legacy_upload_path(string $path): string
 {
     $parts = parse_url($path);
@@ -421,9 +421,16 @@ function normalize_legacy_upload_path(string $path): string
         return $path;
     }
 
-    $legacyPrefix = '/bluedesk/uploads/';
     $pathPart = (string) ($parts['path'] ?? '');
-    if (!str_starts_with($pathPart, $legacyPrefix)) {
+    $legacyPrefixes = ['/bluedesk/uploads/', '/tamqod/uploads/'];
+    $legacyPrefix = '';
+    foreach ($legacyPrefixes as $candidatePrefix) {
+        if (str_starts_with($pathPart, $candidatePrefix)) {
+            $legacyPrefix = $candidatePrefix;
+            break;
+        }
+    }
+    if ($legacyPrefix === '') {
         return $path;
     }
 
@@ -1062,7 +1069,44 @@ function upload_testimonial_video(array $file, ?string &$error = null): ?string
         $error = 'تعذر حفظ الفيديو على الخادم.';
         return null;
     }
+    generate_testimonial_video_thumbnail($destination, rtrim($dir, '/\\') . DIRECTORY_SEPARATOR . pathinfo($filename, PATHINFO_FILENAME) . '-poster.jpg');
     return upload_url($filename);
+}
+
+/** Generate one representative frame when FFmpeg is available on the server. */
+function generate_testimonial_video_thumbnail(string $videoPath, string $posterPath): bool
+{
+    if (is_file($posterPath) && (int) filesize($posterPath) > 0) {
+        return true;
+    }
+    if (is_file($posterPath)) {
+        @unlink($posterPath);
+    }
+    if (!is_file($videoPath) || !function_exists('proc_open')) {
+        return false;
+    }
+
+    $ffmpeg = trim((string) app_config('app.ffmpeg_path')) ?: 'ffmpeg';
+    $command = [$ffmpeg, '-y', '-ss', '1', '-i', $videoPath, '-vframes', '1', '-vf', 'scale=640:-1', '-q:v', '3', $posterPath];
+    $pipes = [];
+    $process = @proc_open($command, [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, null, ['bypass_shell' => true]);
+    if (!is_resource($process)) {
+        return false;
+    }
+
+    fclose($pipes[0]);
+    stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    stream_get_contents($pipes[2]);
+    fclose($pipes[2]);
+    $status = proc_close($process);
+    if ($status !== 0 || !is_file($posterPath) || (int) filesize($posterPath) < 1) {
+        if (is_file($posterPath)) {
+            @unlink($posterPath);
+        }
+        return false;
+    }
+    return true;
 }
 
 /** Return only a locally uploaded video URL; never embed arbitrary video URLs. */
@@ -1078,6 +1122,29 @@ function testimonial_video_asset(?string $path): string
         return '';
     }
     return asset($path);
+}
+
+/** Return the generated thumbnail URL for a validated local testimonial video. */
+function testimonial_video_poster(?string $path): string
+{
+    $path = normalize_legacy_upload_path(trim((string) $path));
+    $base = rtrim((string) app_config('app.upload_url'), '/') . '/';
+    if (!str_starts_with($path, $base)) {
+        return '';
+    }
+    $filename = substr($path, strlen($base));
+    if (!preg_match('/^(\d{8}-\d{6}-[a-f0-9]{12})\.(mp4|webm)$/D', $filename, $matches)) {
+        return '';
+    }
+
+    $uploadDir = rtrim((string) app_config('app.upload_dir'), '/\\');
+    $videoPath = $uploadDir . DIRECTORY_SEPARATOR . $filename;
+    $posterFilename = $matches[1] . '-poster.jpg';
+    $posterPath = $uploadDir . DIRECTORY_SEPARATOR . $posterFilename;
+    if (!is_file($posterPath)) {
+        generate_testimonial_video_thumbnail($videoPath, $posterPath);
+    }
+    return is_file($posterPath) ? asset($base . $posterFilename) : '';
 }
 
 /** Delete a previously uploaded file (only inside uploads dir). */
@@ -1103,6 +1170,8 @@ function delete_upload(?string $webPath): void
     } else {
         $fullPath = $dir . DIRECTORY_SEPARATOR . $filename;
         if (is_file($fullPath)) @unlink($fullPath);
+        $posterPath = $dir . DIRECTORY_SEPARATOR . $stem . '-poster.jpg';
+        if (is_file($posterPath)) @unlink($posterPath);
     }
     try {
         if (in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
